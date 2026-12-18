@@ -1,5 +1,18 @@
 # Layouts
 
+## Rails 8 port
+
+This `rails8` branch ports the extension to Rails 8 as the `radiant_layouts` gem (module `RadiantLayouts`). It starts from e62392e, the revision the Specialty Timbers NZ site runs (from enspiral/radiant-share-layouts-extension). The old code is in `legacy/`, with the nested_layouts extension the site also had in `vendor/extensions/nested_layouts` (Michael Klett, MIT licence), for comparison.
+
+- **Share layouts.** `radiant_layout "Name"` or `radiant_layout { |controller| ... }` in a controller renders its views inside that Radiant layout, as before: the view's output is the `body` part, each `content_for` block a part of the same name, `@title`, `@breadcrumb` and `@breadcrumbs` (or `content_for :title` and so on) the page's. A `RailsPage` saved in the page tree gives Rails pages at or under its path its layout, parts and place; its class name stays `RailsPage`, as the old pages table has it. The layout view is ERB (`<%= radiant_layout %>`), as Radiant's own views now are.
+- **Nested layouts.** All six tags are kept: `r:inside_layout`, `r:content_for_layout`, `r:layout`, `r:if_layout`, `r:unless_layout` and `r:body`, from this extension, which took over the older nested_layouts extension's. One fix (Dean, 19 Dec 2026): with nothing nested, `r:content_for_layout` renders the body part, or nothing if there is none, like `r:content`. The old tag (since issue #6, 2011) was given the part instead of its name, so it always rendered nothing. The old sites worked round that by loading the nested_layouts extension after this one (put back in 2012, "seems to be required"), whose two tags replaced this extension's. With one set of tags, two things differ from the old sites' pages:
+  - in an outer layout, `r:layout`, `r:if_layout`, `r:unless_layout` and `r:body`'s class name the page's own layout, as their docs say, not the outer layout (the nested_layouts extension's `r:inside_layout` didn't remember it);
+  - a layout used directly by a page with no body part renders nothing there, instead of failing.
+- **Haml layouts** (layouts whose content type is `haml`, and the Haml text filter) are not ported yet. Radiant 8 no longer uses Haml; whether the site has any Haml layouts or parts will be checked in the database export.
+
+The tests run the old helper and tags (as the old sites loaded them, and this extension's with the fix) in a separate Ruby, with Radiant's classes stood in for (`test/support`), next to the new code on the same cases (`rake test`), and the gem inside Radiant 8 (`rake test:rails`).
+
+
 Merges share_layouts and nested_layouts, making the whole layout adventure a lot more enjoyable
 
 ## Share Layouts

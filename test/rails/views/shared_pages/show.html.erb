@@ -1,0 +1,1 @@
+<% content_for :sidebar, "<em>side</em>".html_safe %><% content_for(:title, params[:content_title]) if params[:content_title] %><% content_for(:breadcrumbs, "<a>crumbs</a>".html_safe) if params[:crumbs] %><p>Hello <%= params[:who] || "you" %></p>
