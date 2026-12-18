@@ -8,9 +8,6 @@ gemspec name: "radiant_layouts"
 # checkout instead: bundle config set --local local.radiant ../radiant
 gem "radiant", github: "dsatch/radiant", branch: "integration"
 gem "sqlite3", ">= 2.1"
-# Radiant (lib/radiant/admin_ui.rb) requires ostruct without declaring it,
-# and Ruby 4.0 no longer includes it. Remove once Radiant declares it.
-gem "ostruct"
 
 gem "minitest", "~> 5.25"
 gem "rake"
