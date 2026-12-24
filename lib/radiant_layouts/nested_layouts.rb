@@ -17,18 +17,17 @@ module RadiantLayouts
     class TagError < StandardError; end
 
     desc %{
-      Renders the contents of the tag inside of a "parent" layout, which is selected via the +name+
-      attribute.  The contents of this tag are placed at a corresponding <r:content_for_layout/> tag
-      within the parent layout.  This tag is intended to be used within your layouts, and should
-      only appear once per layout.
+      Renders the contents of the tag inside another, "parent" layout, chosen by the @name@
+      attribute. They take the place of the @<r:content_for_layout />@ tag in the parent layout.
+      This tag is for layouts, and should only appear once in each.
 
       *Usage:*
 
-      <r:inside_layout name="master">
+      <pre><code><r:inside_layout name="master">
         <div id="main-column">
-          <r:content_for_layout/>
+          <r:content_for_layout />
         </div>
-      </r:inside_layout>
+      </r:inside_layout></code></pre>
     }
     tag "inside_layout" do |tag|
       if (name = tag.attr["name"])
@@ -53,20 +52,17 @@ module RadiantLayouts
     end
 
     desc %{
-      Allows nested layouts to target this layout.  The contents of <r:inside_layout> tag blocks in another
-      layout will have their contents inserted at the location given by this tag (if they target this
-      layout).  This tag also behaves like a standard <r:content/> tag if this layout is specified directly
-      by a page.
-
-      This tag is intended to be used inside layouts.
+      Marks where a parent layout shows the contents of a layout nested in it with
+      @<r:inside_layout>@. If a page uses the parent layout itself, this tag renders the page's
+      body, as @<r:content />@ does. It is for layouts.
 
       *Usage:*
 
-      <html>
+      <pre><code><html>
         <body>
-          <r:content_for_layout/>
+          <r:content_for_layout />
         </body>
-      </html>
+      </html></code></pre>
     }
     tag "content_for_layout" do |tag|
       tag.globals.nested_layouts_content_stack ||= []
@@ -74,26 +70,25 @@ module RadiantLayouts
     end
 
     desc %{
-      Return the layout name of the current page.
+      Renders the name of the current page's layout, even inside a parent layout. Useful as an id
+      or class for stylesheets.
 
       *Usage:*
 
-      <html>
-        <body id="<r:layout/>"
-          My body tag has an id corresponding to the layout I use.  Sweet!
-        </body>
-      </html>
+      <pre><code><body id="<r:layout />"></code></pre>
     }
     tag "layout" do |tag|
       current_layout_name(tag)
     end
 
     desc %{
-      output the contents of tag if layout equals name (support regex)
+      Renders the contained elements only if the name of the page's layout matches the regular
+      expression in the @name@ attribute. It can match any part of the name, so @main@ is also
+      for "main wide"; use @^main$@ for "main" alone. Capitals matter.
 
       *Usage:*
 
-      <pre><code><r:if_layout name="(parent|parent_of_child)">
+      <pre><code><r:if_layout name="^(parent|parent_of_child)$">
         one of those layouts
       </r:if_layout></code></pre>
     }
@@ -102,18 +97,28 @@ module RadiantLayouts
     end
 
     desc %{
-      Output the contents of tag unless layout equals name (support regex)
+      Renders the contained elements unless the name of the page's layout matches the regular
+      expression in the @name@ attribute, which works as on @<r:if_layout>@.
 
       *Usage:*
 
-      <pre><code><r:unless_layout name="parent">
-        not the parent layotu
+      <pre><code><r:unless_layout name="^parent$">
+        not the parent layout
       </r:unless_layout></code></pre>
     }
     tag "unless_layout" do |tag|
       tag.expand unless is_current_layout(tag)
     end
 
+    desc %{
+      Renders the HTML @body@ element with the page's slug as its id and the name of the page's
+      layout as its class, so that stylesheets can tell pages and layouts apart. The @class@
+      attribute adds another class.
+
+      *Usage:*
+
+      <pre><code><r:body [class="name"]>...</r:body></code></pre>
+    }
     tag "body" do |tag|
       %{<body id="#{tag.locals.page.slug.gsub('/', '')}" class="#{current_layout_name(tag)}#{tag.attr['class'].present? ? " #{tag.attr['class']}" : nil}">#{tag.expand}</body>}
     end
