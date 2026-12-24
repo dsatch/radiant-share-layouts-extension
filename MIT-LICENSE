@@ -4,6 +4,8 @@ Is a collaboration of many parties that solves some common shortcomings with sta
 
 http://github.com/squaretalent/radiant-layouts-extension/
 
+Copyright (c) 2026 Dean Satchell (Rails 8 version, MIT licence as below)
+
 ## Nested Layouts
 
     lib/nested_layouts/core.rb

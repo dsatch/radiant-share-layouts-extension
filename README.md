@@ -126,3 +126,7 @@ radius tags are passed.
 * [SaturnFlyer](http://github.com/saturnflyer) [@SaturnFlyer](http://twitter.com/saturnflyer) (Jim Gay)  | Original idea http://github.com/saturnflyer/radiant-haml_filter-extension
 * [Tissak](http://github.com/tissak) [@Tissak](http://twitter.com/tissak) (Tony Issakov)  | Insisted that this was possible, and then wrote up an implementation in 10 minutes
 * [DirkKelly](http://github.com/dirkkelly) [@DirkKelly](http://twitter.com/dirkkelly) (Dirk Kelly) | Merged into radiant-layouts-extension and hooked page parse_object to support snippets and content haml radius tags
+
+## Licence
+
+MIT. See [MIT-LICENSE](MIT-LICENSE). Rails 8 version by Dean Satchell.
